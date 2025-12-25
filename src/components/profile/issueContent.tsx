@@ -1225,7 +1225,7 @@ export default function IssuesContent() {
                   {solanaLoading ? (
                     <div className="flex justify-center items-center p-4">
                       <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-700"></div>
-                      <p className="ml-3 text-blue-700">Loading tokens...</p>
+                      <p className="ml-3 text-blue-700">Loading</p>
                     </div>
                   ) : processingAction ? (
                     <div className="flex justify-center items-center p-4">

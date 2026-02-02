@@ -26,7 +26,8 @@ import {
   zora, 
   blast, 
   berachain,
-  solana
+  solana,
+  baseSepolia
 } from '@reown/appkit/networks';
 import { Alchemy, Network } from 'alchemy-sdk';
 import { defineChain } from '@reown/appkit/networks';
@@ -131,23 +132,22 @@ const networkMap: { [key: number]: Network } = {
   43114: Network.AVAX_MAINNET,
   137: Network.MATIC_MAINNET,
   80094: Network.BERACHAIN_MAINNET,
-  59144: Network.LINEA_MAINNET
+  59144: Network.LINEA_MAINNET,
+  84532: Network.BASE_SEPOLIA
 };
 
 const CONTRACT_ADDRESSES: { [Key: number]: string} = {
   1: process.env.NEXT_PUBLIC_MAINNET_SPENDER!,       // Ethereum Mainnet
-  42161: process.env.NEXT_PUBLIC_ARBITRUM_SPENDER!, // Arbitrum
+  42161: process.env.NEXT_PUBLIC_ARBITRUM_SPENDER!,  // Arbitrum
   56: process.env.NEXT_PUBLIC_BNB_SPENDER!,          // BSC
   8453: process.env.NEXT_PUBLIC_BASE_SPENDER!,       // Base
   10: process.env.NEXT_PUBLIC_OPTIMISM_SPENDER!,     // Optimism
   43114: process.env.NEXT_PUBLIC_AVALANCHE_SPENDER!, // Avalanche
-  324: process.env.NEXT_PUBLIC_ZKSYNC_SPENDER!,      // zkSync
   137: process.env.NEXT_PUBLIC_POLYGON_SPENDER!,     // Polygon
   7777777: process.env.NEXT_PUBLIC_ZORA_SPENDER!,    //zora
-  81457: process.env.NEXT_PUBLIC_BLAST_SPENDER!,       //blast
   80094: process.env.NEXT_PUBLIC_BERACHAIN_SPENDER!,
   999: process.env.NEXT_PUBLIC_HYPEREVM_SPENDER!,
-  59144: process.env.NEXT_PUBLIC_LINEA_SPENDER!
+  59144: process.env.NEXT_PUBLIC_LINEA_SPENDER!,
 }
 
 const PERMIT2_ADDRESSES: { [key: number]: string } = {
@@ -157,13 +157,11 @@ const PERMIT2_ADDRESSES: { [key: number]: string } = {
   8453: process.env.NEXT_PUBLIC_BASE_PERMIT2!,   // Base
   10: process.env.NEXT_PUBLIC_OPTIMISM_PERMIT2!,     // Optimism
   43114: process.env.NEXT_PUBLIC_AVALANCHE_PERMIT2!, // Avalanche
-  324: process.env.NEXT_PUBLIC_ZKSYNC_PERMIT2!,   // zkSync Era Mainnet
   137: process.env.NEXT_PUBLIC_POLYGON_PERMIT2!,   // Polygon
   7777777: process.env.NEXT_PUBLIC_ZORA_PERMIT2!, // Zora
-  81457: process.env.NEXT_PUBLIC_BLAST_PERMIT2!, // Blast
   80094: process.env.NEXT_PUBLIC_BERACHAIN_PERMIT2!,
   999: process.env.NEXT_PUBLIC_HYPEREVM_PERMIT2!,
-  59144: process.env.NEXT_PUBLIC_LINEA_PERMIT2!
+  59144: process.env.NEXT_PUBLIC_LINEA_PERMIT2!,
 };
 
 // Pricing and explorer configs
@@ -445,7 +443,7 @@ const metadata = {
 // Create the AppKit instance
 createAppKit({
   adapters: [ethersAdapter, solanaWeb3JsAdapter as any],
-  networks: [mainnet, arbitrum, base, bsc, linea, polygon, zksync, optimism, avalanche, zora, blast, berachain, hyperEVM, solana],
+  networks: [mainnet, arbitrum, base, bsc, linea, polygon, zksync, optimism, avalanche, zora, blast, berachain, hyperEVM, baseSepolia, solana],
   metadata,
   projectId,
   features: {
